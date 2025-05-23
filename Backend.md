@@ -16,13 +16,30 @@
 ### Sound Mixing (Yamaha TF3)
 - Uses Yamaha’s proprietary RPC
 - https://github.com/BrenekH/yamaha-rcp-docs
-- **Cue commands**:
-    - Enable channel(s)
-    - Disable channel(s)
+- **Cue commands:**
+    - Enable/Disable channel(s)  
+	    - set MIXER:Current/{FaderType}/Fader/On {CH} 0 {0 - 1}
     - Set fader level on channel(s)
+	    - set MIXER:Current/{FaderType}/Fader/Level  {CH} 0 {-32768 - 1000}
     - Recall scene (?) (would be very slow and not suited for mid-show use)
-    - Mute all mics
-    - Restore muted mics
+	    - set ssrecall_ex scene_a/b {0-100}
+    - Mute/Unmute all mics
+	    - set MIXER:Current/MuteMaster/On {0-5} 0 {0 - 1}
+
+- **Board Labels That we Can Grab or Edit:**
+	- Channel Name
+		- MIXER:Current/{FaderType}/Label/Name {CH} 0 {name}?
+	- Change Channel Icon
+		- MIXER:Current/{FaderType}/Label/Icon {CH} 0 {0-12}?
+	- Change Channel Color
+		- MIXER:Current/{FaderType}/Label/Name {CH} 0 {0-8}?
+
+- **List of FaderType:**
+	 - 'InCh' (0-39) is for normal Inputs
+	- 'StInCh' (1-2) is for Stereo Inputs such as Laptop Audio
+	- 'DCA' (0-7) is for Group Inputs
+	- 'Mrtx' (0-3) is for Matrix Outputs
+	- 'Mix' (0-13)? is for AUX Outputs like Speaker
 	
 ### Lighting (MagicQ)
 - Uses Open Sound Control (via [python-osc](https://pypi.org/project/python-osc/))
@@ -60,3 +77,4 @@
     - Select backdrop
     - Enter blackout
     - Exit blackout
+- asdfasdfjkhkh
