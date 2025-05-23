@@ -1,0 +1,3 @@
+- Flutter/Dart
+- Communicates with backend via REST API
+- Backend does not need to be on the same host machine
